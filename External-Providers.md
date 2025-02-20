@@ -40,8 +40,6 @@ You can configure external providers by adding one to `providers` table when cal
 ```lua
 {
     lmstudio = {
-        embed = 'copilot_embeddings',
-
         prepare_input = require('CopilotChat.config.providers').copilot.prepare_input,
         prepare_output = require('CopilotChat.config.providers').copilot.prepare_output,
 
@@ -61,6 +59,25 @@ You can configure external providers by adding one to `providers` table when cal
                     name = model.id,
                 }
             end, response.body.data)
+        end,
+
+        embed = function(inputs, headers)
+            local response, err = require('CopilotChat.utils').curl_post('http://localhost:1234/v1/embeddings', {
+              headers = headers,
+              json_request = true,
+              json_response = true,
+              body = {
+                dimensions = 512,
+                input = inputs,
+                model = 'text-embedding-nomic-embed-text-v1.5',
+              },
+            })
+
+            if err then
+              error(err)
+            end
+
+            return response.body.data
         end,
 
         get_url = function()
