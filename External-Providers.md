@@ -20,14 +20,12 @@ You can configure external providers by adding one to `providers` table when cal
                 error(err)
             end
 
-            local models = {}
-            for _, model in ipairs(response.body.models) do
-                table.insert(models, {
+            return vim.tbl_map(function(model)
+                return {
                     id = model.name,
                     name = model.name,
-                })
-            end
-            return models
+                }
+            end, response.body.models)
         end,
 
         get_url = function()
@@ -57,14 +55,12 @@ You can configure external providers by adding one to `providers` table when cal
                 error(err)
             end
 
-            local models = {}
-            for _, model in ipairs(response.body.data) do
-                table.insert(models, {
+            return vim.tbl_map(function(model)
+                return {
                     id = model.id,
                     name = model.id,
-                })
-            end
-            return models
+                }
+            end, response.body.data)
         end,
 
         get_url = function()
