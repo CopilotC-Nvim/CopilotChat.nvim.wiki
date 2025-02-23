@@ -5,8 +5,8 @@ You can configure external providers by adding one to `providers` table when cal
 ```lua
 {
     ollama = {
-        prepare_input = providers.copilot.prepare_input,
-        prepare_output = providers.copilot.prepare_output,
+        prepare_input = require('CopilotChat.config.providers').copilot.prepare_input,
+        prepare_output = require('CopilotChat.config.providers').copilot.prepare_output,
 
         get_models = function(headers)
             local response, err = cutils.curl_get('http://localhost:11434/v1/models', {
@@ -27,7 +27,7 @@ You can configure external providers by adding one to `providers` table when cal
         end,
 
         embed = function(inputs, headers)
-            local response, err = cutils.curl_post('http://localhost:11434/v1/embeddings', {
+            local response, err = require('CopilotChat.utils').curl_post('http://localhost:11434/v1/embeddings', {
                 headers = headers,
                 json_request = true,
                 json_response = true,
