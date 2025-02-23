@@ -9,7 +9,7 @@ You can configure external providers by adding one to `providers` table when cal
         prepare_output = require('CopilotChat.config.providers').copilot.prepare_output,
 
         get_models = function(headers)
-            local response, err = cutils.curl_get('http://localhost:11434/v1/models', {
+            local response, err = require('CopilotChat.utils').curl_get('http://localhost:11434/v1/models', {
                 headers = headers,
                 json_response = true,
             })
