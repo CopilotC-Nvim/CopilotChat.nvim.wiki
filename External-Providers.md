@@ -33,7 +33,7 @@ You can configure external providers by adding one to `providers` table when cal
                 json_response = true,
                 body = {
                     input = inputs,
-                    model = 'all-minilm1',
+                    model = 'all-minilm',
                 },
             })
 
