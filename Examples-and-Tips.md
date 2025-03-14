@@ -30,17 +30,6 @@ require("CopilotChat").setup({
 })
 ```
 
-## Telescope Integration
-
-Requires [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim):
-
-```lua
-vim.keymap.set('n', '<leader>ccp', function()
-  local actions = require("CopilotChat.actions")
-  require("CopilotChat.integrations.telescope").pick(actions.prompt_actions())
-end, { desc = "CopilotChat - Prompt actions" })
-```
-
 ## Quick Search with Perplexity
 
 Requires [PerplexityAI Agent](https://github.com/marketplace/perplexityai):
