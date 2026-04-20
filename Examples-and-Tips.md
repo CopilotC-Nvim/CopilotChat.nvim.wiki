@@ -32,22 +32,6 @@ require("CopilotChat").setup({
 })
 ```
 
-## Quick Search with Perplexity
-
-Requires [PerplexityAI Agent](https://github.com/marketplace/perplexityai):
-
-```lua
-vim.keymap.set({ 'n', 'v' }, '<leader>ccs', function()
-  local input = vim.fn.input("Perplexity: ")
-  if input ~= "" then
-    require("CopilotChat").ask(input, {
-      agent = "perplexityai",
-      selection = false,
-    })
-  end
-end, { desc = "CopilotChat - Perplexity Search" })
-```
-
 ## Markdown Rendering
 
 Use [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) for better chat display:
